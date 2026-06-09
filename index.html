@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Flamingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>🦩 Flappy Flamingo</h1>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('login')">Login</button>
+                <button class="tab" onclick="switchTab('register')">Register</button>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <input type="text" id="login-username" placeholder="Username" required autocomplete="username">
+                <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <form id="register-form" style="display:none" onsubmit="handleRegister(event)">
+                <input type="text" id="reg-username" placeholder="Username" required autocomplete="username">
+                <input type="password" id="reg-password" placeholder="Password" required autocomplete="new-password">
+                <input type="password" id="reg-password2" placeholder="Confirm Password" required autocomplete="new-password">
+                <button type="submit" class="btn">Register</button>
+            </form>
+            <p id="login-error" class="error"></p>
+        </div>
+    </div>
+
+    <div id="game-screen" style="display:none">
+        <div id="game-header">
+            <span id="player-name"></span>
+            <span id="high-score-display"></span>
+            <button class="btn-small" onclick="logout()">Logout</button>
+        </div>
+        <div id="game-container">
+            <canvas id="gameCanvas" width="400" height="600"></canvas>
+            <div id="start-overlay">
+                <p>Press Space or Click to Play</p>
+            </div>
+            <div id="gameover-overlay" style="display:none">
+                <h2>Game Over!</h2>
+                <p>Score: <span id="final-score"></span></p>
+                <p>High Score: <span id="final-high"></span></p>
+                <button class="btn" onclick="restartGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
